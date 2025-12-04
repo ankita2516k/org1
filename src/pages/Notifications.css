@@ -1,0 +1,87 @@
+.title-main {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.subtitle-text {
+  color: #666;
+  margin-bottom: 25px;
+}
+
+/* Notification List */
+.notifications-list {
+  padding: 0;
+  overflow: hidden;
+}
+
+.notif-item {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  border-bottom: 1px solid #eee;
+  align-items: flex-start;
+  background: #fff;
+}
+
+.notif-item:last-child {
+  border-bottom: none;
+}
+
+.notif-item.unread {
+  background: #f1f6ff;
+  border-left: 4px solid #006dff;
+}
+
+/* Icon Circle */
+.notif-icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.notif-icon.blue {
+  background: #e8f0ff;
+  color: #006dff;
+}
+
+.notif-icon.green {
+  background: #eaffea;
+  color: #1ca31c;
+}
+
+.notif-icon.yellow {
+  background: #fff7db;
+  color: #cc9b00;
+}
+
+.notif-icon.red {
+  background: #ffe5e5;
+  color: #e63939;
+}
+
+.notif-icon.purple {
+  background: #f4e8ff;
+  color: #8e4ad8;
+}
+
+/* Notification Content */
+.notif-content h4 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.notif-text {
+  color: #555;
+  font-size: 14px;
+  margin: 5px 0;
+}
+
+.notif-time {
+  font-size: 12px;
+  color: #888;
+}

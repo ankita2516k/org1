@@ -1,0 +1,149 @@
+/* Sidebar.css — copy/paste into src/components/Sidebar.css */
+
+/* variables (will inherit from ui-enhancements if present) */
+:root {
+  --sidebar-bg: #0a1833;      /* deep navy */
+  --sidebar-contrast: #0b73d1;/* accent blue */
+  --sidebar-text: #e6eef9;
+  --sidebar-muted: #94a3b8;
+  --sidebar-width: 250px;
+  --sidebar-radius: 12px;
+}
+
+.sidebar {
+  width: var(--sidebar-width);
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--sidebar-bg), #1e32e4);
+  color: var(--sidebar-text);
+  padding: 22px 18px;
+  position: fixed;
+  left: 0;
+  top: 0;
+  overflow-y: auto;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Logo */
+.logo {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: 0.6px;
+  font-weight: 700;
+  color: white;
+  background: linear-gradient(90deg, rgba(11,115,209,0.12), rgba(11,115,209,0.06));
+  padding: 10px 12px;
+  border-radius: 10px;
+  display: inline-block;
+}
+
+/* Menu */
+.sidebar-menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 auto;
+}
+
+/* Each menu item */
+.sidebar-menu li {
+  margin: 0;
+}
+
+/* Links (use <Link> which renders <a>) */
+.sidebar-menu li a {
+  display: block;
+  padding: 10px 12px;
+  color: var(--sidebar-text);
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background .12s ease, transform .08s ease, color .12s ease;
+  outline: none;
+}
+
+/* Icon placeholder (if you later add icons) */
+.sidebar-menu li a .icon {
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+/* Hover / Active */
+.sidebar-menu li a:hover {
+  background: rgba(11,115,209,0.12);
+  color: white;
+  transform: translateX(4px);
+  box-shadow: 0 6px 18px rgba(11,115,209,0.06);
+}
+
+/* If you want an 'active' class from router */
+.sidebar-menu li a.active,
+.sidebar-menu li a[aria-current="page"] {
+  background: linear-gradient(90deg, var(--sidebar-contrast), rgba(11,115,209,0.65));
+  color: white;
+  box-shadow: 0 10px 30px rgba(11,115,209,0.18);
+  transform: translateX(0);
+}
+
+/* Muted text style for small captions */
+.sidebar-menu li a .muted {
+  color: var(--sidebar-muted);
+  font-weight: 500;
+  font-size: 13px;
+  margin-left: 6px;
+}
+
+/* Footer / small links */
+.sidebar .small {
+  font-size: 13px;
+  color: var(--sidebar-muted);
+  margin-top: 12px;
+}
+
+/* Make sidebar scrollable on small screens as overlay */
+@media (max-width: 900px) {
+  .sidebar {
+    position: fixed;
+    width: 100%;
+    max-height: 72px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+    left: 0;
+    top: 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+  .logo { display: inline-block; margin-right: 8px; }
+  .sidebar-menu {
+    flex-direction: row;
+    gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .sidebar-menu li a { padding: 8px 10px; white-space: nowrap; }
+}
+
+/* Accessibility: keyboard focus */
+.sidebar-menu li a:focus {
+  box-shadow: 0 0 0 3px rgba(11,115,209,0.14);
+  outline: none;
+  background: rgba(11,115,209,0.08);
+}
+
+/* Optional: small event preview block (if used in sidebar) */
+.sidebar .event-card {
+  background: rgba(255,255,255,0.03);
+  border-radius: 10px;
+  padding: 10px;
+  margin-top: 8px;
+  color: var(--sidebar-text);
+  font-size: 13px;
+}

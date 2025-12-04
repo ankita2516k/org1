@@ -1,0 +1,189 @@
+/* RegisteredStudents.css — interactive attendance UI, responsive */
+
+/* theme fallbacks */
+:root {
+  --sidebar-width: 250px;
+  --page-padding: 22px;
+  --bg-page: #f6f8fb;
+  --card-bg: #fff;
+  --accent: #0b73d1;
+  --muted: #6b7280;
+  --radius: 12px;
+  --shadow: 0 8px 26px rgba(2,6,23,0.06);
+  --present-bg: #e6f2ff; /* light blue row background for present */
+  --present-accent: #0b73d1;
+}
+
+/* container */
+.page-content.register-page {
+  margin-left: var(--sidebar-width);
+  margin-top: 80px;
+  padding: var(--page-padding);
+  background: linear-gradient(180deg, var(--bg-page), #f8fbff);
+  min-height: calc(100vh - 80px);
+}
+
+/* title */
+.title-main {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+/* Top Controls */
+.top-controls {
+  display:flex;
+  gap:12px;
+  align-items:center;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.search-bar {
+  flex: 1 1 320px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(11,115,209,0.08);
+  font-size: 14px;
+  background: white;
+}
+.filter-dropdown {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(11,115,209,0.08);
+  background: white;
+  font-size: 14px;
+}
+.scan-btn, .download-btn {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+}
+.scan-btn {
+  background: linear-gradient(90deg, var(--accent), #0968b5);
+  color: white;
+  box-shadow: 0 8px 18px rgba(11,115,209,0.12);
+}
+.download-btn {
+  background: linear-gradient(90deg, #02a950, #018b40);
+  color: white;
+  box-shadow: 0 8px 18px rgba(2,120,60,0.10);
+}
+.scan-btn:hover { transform: translateY(-3px); }
+.download-btn:hover { transform: translateY(-3px); }
+
+/* table card */
+.table-card {
+  padding: 0;
+  border-radius: 12px;
+  overflow: auto;
+  box-shadow: var(--shadow);
+}
+
+/* table */
+.student-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 800px;
+}
+.student-table thead th {
+  background: linear-gradient(90deg, rgba(11,115,209,0.06), rgba(11,115,209,0.02));
+  padding: 14px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 700;
+  color: #0b2540;
+  border-bottom: 1px solid rgba(11,115,209,0.06);
+}
+.student-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #f2f5fb;
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+/* empty row message */
+.empty-row {
+  text-align: center;
+  padding: 28px;
+  color: var(--muted);
+}
+
+/* mark present button */
+.mark-btn {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(11,115,209,0.12);
+  background: blue;
+  color: white;
+  cursor: pointer;
+  font-weight: 700;
+}
+.mark-btn.present {
+  background: green;
+  color: white;
+  border: none;
+
+}
+
+/* present row highlight */
+.row-present {
+  background: rgb(255, 255, 255);
+  transition: background .18s ease;
+}
+
+/* scanner modal */
+.scanner-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(3,6,23,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 20px;
+}
+.scanner-modal {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  width: 640px;
+  max-width: 100%;
+  box-shadow: 0 22px 60px rgba(2,6,23,0.48);
+}
+.scanner-modal h3 { margin: 0 0 6px 0; font-size: 18px; }
+.scan-form { display:flex; gap:10px; margin-top: 12px; align-items:center; }
+.scan-input {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(11,115,209,0.08);
+  font-size: 15px;
+}
+.scan-actions { display:flex; gap:8px; }
+.btn { padding: 8px 12px; border-radius: 8px; border: none; cursor: pointer; font-weight:700; }
+.scan-do { background: linear-gradient(90deg, var(--accent), #0968b5); color: #fff; }
+.scan-close { background: #eef2f6; color: #123; }
+
+/* QR Scanner specific */
+.qr-modal { width: 640px; max-width: 100%; }
+.qr-reader { width: 100%; height: 380px; margin: 12px 0; border-radius: 8px; overflow: hidden; background: #000; }
+
+/* permission warning */
+.permission-warning { color: #b80000; font-weight: 700; margin-top: 8px; }
+
+/* scan message */
+.scan-message { margin-top: 12px; min-height: 20px; color: #0b2540; font-weight:600; }
+
+/* responsiveness */
+@media (max-width: 900px) {
+  .top-controls { gap:10px; }
+  .student-table { min-width: 700px; }
+}
+
+@media (max-width: 600px) {
+  .page-content.register-page { margin-left: 0; padding: 14px; margin-top: 72px; }
+  .student-table { min-width: 600px; }
+  .top-controls { flex-direction: column; align-items: stretch; gap: 10px; }
+}

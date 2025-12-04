@@ -1,0 +1,122 @@
+/* Navbar.css — perfectly matched to Sidebar theme */
+
+:root {
+  --theme-dark-1: #0a1833;
+  --theme-dark-2: #071022;
+  --theme-accent: #0b73d1;
+  --theme-text: #e6eef9;
+  --theme-muted: #a7b4c9;
+  --sidebar-width: 250px;
+  --radius: 12px;
+}
+
+/* NAVBAR WRAPPER */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: var(--sidebar-width);
+  right: 0;
+  height: 70px;
+
+  padding: 0 22px;
+
+  background: linear-gradient(
+      #1e32e4 ,
+       rgba(2,6,23,0.45)
+
+    );
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+
+  z-index: 950;
+}
+
+/* LEFT SECTION (EMPTY FOR NOW) */
+.nav-left {
+  flex: 1;
+}
+
+/* RIGHT SECTION */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* NOTIFICATION BELL */
+.nav-bell {
+  font-size: 22px;
+  color: var(--theme-accent);
+  text-decoration: none;
+
+  background: rgba(11, 115, 209, 0.15);
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(11, 115, 209, 0.08);
+
+  transition: 0.18s ease;
+}
+
+.nav-bell:hover {
+  background: rgba(11, 115, 209, 0.28);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 26px rgba(11, 115, 209, 0.25);
+}
+
+.nav-bell:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(11, 115, 209, 0.25);
+}
+
+/* PROFILE IMAGE */
+.profile-img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+
+  border: 2px solid #fff;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+
+  transition: 0.18s ease;
+}
+
+.profile-img:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+.profile-img:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(11,115,209,0.25);
+}
+
+/* RESPONSIVE (SMALL SCREENS) */
+@media (max-width: 900px) {
+  .navbar {
+    left: 0;
+    height: 64px;
+    padding: 0 14px;
+  }
+
+  .nav-right {
+    gap: 12px;
+  }
+
+  .nav-bell {
+    padding: 6px 10px;
+    font-size: 20px;
+  }
+
+  .profile-img {
+    width: 38px;
+    height: 38px;
+  }
+}

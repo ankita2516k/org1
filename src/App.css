@@ -1,0 +1,20 @@
+/* GLOBAL LAYOUT */
+.layout {
+  display: flex;
+  width: 100%;
+}
+
+/* PAGE CONTENT (used in every page) */
+.page-content {
+  margin-left: 250px; /* Sidebar width */
+  margin-top: 70px;   /* Navbar height */
+  padding: 25px;
+}
+
+/* CARD reusable container */
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0px 2px 8px rgba(0,0,0,0.08);
+}
