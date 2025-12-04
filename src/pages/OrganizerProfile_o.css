@@ -1,0 +1,127 @@
+.profile-title {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 25px;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.profile-card {
+  text-align: center;
+  padding: 25px;
+}
+
+.profile-img {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 12px;
+}
+
+.default-profile-icon {
+  font-size: 80px;
+  margin-bottom: 10px;
+}
+
+.profile-name {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.profile-email {
+  color: #666;
+}
+
+.profile-btn-row {
+  margin-top: 15px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.upload-btn,
+.remove-btn {
+  padding: 8px 14px;
+  font-size: 14px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.upload-btn {
+  background: #006dff;
+  color: white;
+}
+
+.upload-btn:hover {
+  background: #0053cc;
+}
+
+.remove-btn {
+  background: #ff4e4e;
+  color: white;
+}
+
+.remove-btn:hover {
+  background: #d93b3b;
+}
+
+.stats-card {
+  padding: 25px;
+}
+
+.stats-number {
+  font-size: 42px;
+  font-weight: 700;
+  color: #0d6efd;
+}
+
+.stats-label {
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 5px;
+}
+
+.stats-sub {
+  color: #666;
+  margin-top: 6px;
+}
+
+.logout-card {
+  margin-top: 30px;
+  padding: 20px;
+  text-align: right;
+}
+
+.logout-btn {
+  padding: 12px 20px;
+  background: #ff4e4e;
+  border: none;
+  color: white;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.logout-btn:hover {
+  background: #d93b3b;
+}
+
+.card {
+  background: white;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+}
+.profile-img {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+}

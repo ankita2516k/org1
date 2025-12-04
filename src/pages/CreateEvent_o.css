@@ -147,3 +147,32 @@
   .upload-box { padding: 18px; }
   .poster-preview img { max-width: 120px; max-height: 120px; }
 }
+/* FIX: Make form input borders clearly visible */
+.event-form-container input,
+.event-form-container textarea,
+.event-form-container select {
+  background: #ffffff !important;
+  border: 2px solid #b8c4d6 !important;   /* visible light grey */
+  border-radius: 8px !important;
+  padding: 10px 12px !important;
+  font-size: 15px !important;
+  color: #222 !important;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Strong blue focus border */
+.event-form-container input:focus,
+.event-form-container textarea:focus,
+.event-form-container select:focus {
+  outline: none !important;
+  border: 2px solid #0b73d1 !important;    /* visible blue border */
+  box-shadow: 0 0 0 3px rgba(11, 115, 209, 0.18) !important;
+}
+
+/* Make placeholder readable */
+.event-form-container input::placeholder,
+.event-form-container textarea::placeholder {
+  color: #888 !important;
+}
+

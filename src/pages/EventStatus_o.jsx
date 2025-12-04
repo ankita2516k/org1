@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from "react";
-import Sidebar from "../components/Sidebar";
-import Navbar from "../components/Navbar";
-import "./EventStatus.css";
+import Sidebar from "../components/Sidebar_o";
+import Navbar from "../components/Navbar_o";
+import "./EventStatus_o.css";
 
 const SAMPLE_EVENTS = [
   { id: 1, title: "Student Startup Pitch Day", date: "2025-01-20", status: "pending" },

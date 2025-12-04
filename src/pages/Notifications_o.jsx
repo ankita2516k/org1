@@ -1,6 +1,6 @@
-import Sidebar from "../components/Sidebar";
-import Navbar from "../components/Navbar";
-import "./Notifications.css";
+import Sidebar from "../components/Sidebar_o";
+import Navbar from "../components/Navbar_o";
+import "./Notifications_o.css";
 
 export default function Notifications() {
   return (

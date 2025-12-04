@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from "react";
-import Sidebar from "../components/Sidebar";
-import Navbar from "../components/Navbar";
-import "./DashboardHome.css";
+import Sidebar from "../components/Sidebar_o";
+import Navbar from "../components/Navbar_o";
+import "./DashboardHome_o.css";
 
 const SAMPLE_EVENTS = [
   { id: 1, title: "Annual Tech Fest", category: "technical", date: "2025-12-10", status: "approved" },

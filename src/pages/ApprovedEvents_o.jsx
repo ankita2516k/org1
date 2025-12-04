@@ -2,7 +2,7 @@ import React, {useState, useMemo} from 'react';
 import {useNavigate} from 'react-router-dom';
 import Sidebar from "../components/Sidebar";
 import Navbar from "../components/Navbar";
-import "./ApprovedEvents.css";
+import "./ApprovedEvents_o.css";
 
 const SAMPLE_EVENTS = [
   {

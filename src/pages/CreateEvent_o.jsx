@@ -1,8 +1,8 @@
 import React, { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import Sidebar from "../components/Sidebar";
-import Navbar from "../components/Navbar";
-import "./CreateEvent.css";
+import Sidebar from "../components/Sidebar_o";
+import Navbar from "../components/Navbar_o";
+import "./CreateEvent_o.css";
 
 function todayISODate() {
   const d = new Date();

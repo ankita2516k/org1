@@ -1,13 +1,15 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
-import DashboardHome from "./pages/DashboardHome";
-import CreateEvent from "./pages/CreateEvent";
-import EventStatus from "./pages/EventStatus";
-import RegisteredStudents from "./pages/RegisteredStudents";
-import HighlightsUpload from "./pages/HighlightsUpload";
-import FeedbackRatings from "./pages/FeedbackRatings";
-import Notifications from "./pages/Notifications";
-import AttendanceManagement from "./pages/AttendanceManagement";   // ⭐ IMPORTANT
+import DashboardHome from "./pages/DashboardHome_o";
+import CreateEvent from "./pages/CreateEvent_o";
+import EventStatus from "./pages/EventStatus_o";
+import RegisteredStudents from "./pages/RegisteredStudents_o";
+import HighlightsUpload from "./pages/HighlightsUpload_o";
+import FeedbackRatings from "./pages/FeedbackRatings_o";
+import Notifications from "./pages/Notifications_o";
+import AttendanceManagement from "./pages/AttendanceManagement_o";   // ⭐ IMPORTANT
+import OrganizerProfile from "./pages/OrganizerProfile_o";
+
 
 import "./App.css";
 
@@ -15,17 +17,19 @@ function App() {
   return (
     <Router>
       <Routes>
-        <Route path="/" element={<DashboardHome />} />
-        <Route path="/create-event" element={<CreateEvent />} />
-        <Route path="/event-status" element={<EventStatus />} />
-        <Route path="/registered-students" element={<RegisteredStudents />} />
+        <Route path="/_o" element={<DashboardHome />} />
+        <Route path="/create-event_o" element={<CreateEvent />} />
+        <Route path="/event-status_o" element={<EventStatus />} />
+        <Route path="/registered-students_o" element={<RegisteredStudents />} />
 
         {/* FIXED ROUTE */}
-        <Route path="/attendance-management" element={<AttendanceManagement />} />
+        <Route path="/attendance-management_o" element={<AttendanceManagement />} />
 
-        <Route path="/highlights-upload" element={<HighlightsUpload />} />
-        <Route path="/feedback" element={<FeedbackRatings />} />
-        <Route path="/notifications" element={<Notifications />} />
+        <Route path="/highlights-upload_o" element={<HighlightsUpload />} />
+        <Route path="/feedback_o" element={<FeedbackRatings />} />
+        <Route path="/notifications_o" element={<Notifications />} />
+        <Route path="/organizer-profile_o" element={<OrganizerProfile />} />
+
       </Routes>
     </Router>
   );
