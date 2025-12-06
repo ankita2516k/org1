@@ -10,6 +10,8 @@ import FeedbackRatings from "./pages/FeedbackRatings_o";
 import Notifications from "./pages/Notifications_o";
 import AttendanceManagement from "./pages/AttendanceManagement_o";
 import OrganizerProfile from "./pages/OrganizerProfile_o";
+import OrganizerEventsDetails from "./pages/OrganizerEventsDetails_o";
+
 
 import "./App.css";
 
@@ -30,6 +32,9 @@ function App() {
         <Route path="/feedback_o" element={<FeedbackRatings />} />
         <Route path="/notifications_o" element={<Notifications />} />
         <Route path="/organizer-profile_o" element={<OrganizerProfile />} />
+        <Route path="/organizer-events" element={<OrganizerEventsDetails />} />
+
+
 
       </Routes>
     </Router>

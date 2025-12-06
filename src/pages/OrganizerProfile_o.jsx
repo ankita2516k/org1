@@ -39,6 +39,13 @@ export default function OrganizerProfile() {
 
   // Logout
   const handleLogout = () => navigate("/login");
+      // when a card is clicked, go to details page with ?filter=
+  const handleViewStats = (type) => {
+    // type: "total" | "upcoming" | "completed"
+    navigate(`/organizer-events?filter=${type}`);
+  };
+
+
 
   return (
     <>
@@ -90,24 +97,39 @@ export default function OrganizerProfile() {
 
           </div>
 
-          {/* Stats */}
-          <div className="stats-card card">
-            <h3 className="stats-number">{organizer.totalEvents}</h3>
-            <p className="stats-label">Total Events Organized</p>
-            <p className="stats-sub">Events managed successfully since joining</p>
-          </div>
+                          {/* Stats */}
+        <div
+          className="stats-card card stats-card-clickable"
+          onClick={() => handleViewStats("total")}
+        >
+          <h3 className="stats-number">{organizer.totalEvents}</h3>
+          <p className="stats-label">Total Events Organized</p>
+          <p className="stats-sub">
+            Events managed successfully since joining
+          </p>
+        </div>
 
-          <div className="stats-card card">
-            <h3 className="stats-number">{organizer.upcomingEvents}</h3>
-            <p className="stats-label">Upcoming Events</p>
-            <p className="stats-sub">Events scheduled for the next quarter</p>
-          </div>
+        <div
+          className="stats-card card stats-card-clickable"
+          onClick={() => handleViewStats("upcoming")}
+        >
+          <h3 className="stats-number">{organizer.upcomingEvents}</h3>
+          <p className="stats-label">Upcoming Events</p>
+          <p className="stats-sub">Events scheduled for the next quarter</p>
+        </div>
 
-          <div className="stats-card card">
-            <h3 className="stats-number">{organizer.completedEvents}</h3>
-            <p className="stats-label">Completed Events</p>
-            <p className="stats-sub">Events that have concluded successfully</p>
-          </div>
+        <div
+          className="stats-card card stats-card-clickable"
+          onClick={() => handleViewStats("completed")}
+        >
+          <h3 className="stats-number">{organizer.completedEvents}</h3>
+          <p className="stats-label">Completed Events</p>
+          <p className="stats-sub">
+            Events that have concluded successfully
+          </p>
+        </div>
+
+
 
         </div>
 
