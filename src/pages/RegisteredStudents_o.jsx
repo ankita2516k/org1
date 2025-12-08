@@ -5,12 +5,12 @@ import Navbar from "../components/Navbar_o";
 import "./RegisteredStudents_o.css";
 
 const INITIAL_STUDENTS = [
-  { id: "S001", name: "Alice Johnson", email: "alice.j@example.com", roll: "2022-CS-001", regTime: "2024-03-10 10:30 AM" },
-  { id: "S002", name: "Bob Williams", email: "bob.w@example.com", roll: "2022-EE-005", regTime: "2024-03-10 11:15 AM" },
-  { id: "S003", name: "Charlie Brown", email: "charlie.b@example.com", roll: "2022-ME-010", regTime: "2024-03-10 12:00 PM" },
-  { id: "S004", name: "Diana Prince", email: "diana.p@example.com", roll: "2022-CE-003", regTime: "2024-03-10 01:45 PM" },
-  { id: "S005", name: "Eve Adams", email: "eve.a@example.com", roll: "2022-AR-007", regTime: "2024-03-10 02:30 PM" },
-  { id: "S006", name: "Frank White", email: "frank.w@example.com", roll: "2022-CS-012", regTime: "2024-03-11 09:00 AM" },
+  { id: "S001", name: "Alice Johnson", email: "alice.j@example.com", roll: "2022-CS-001", regTime: "2024-03-10 10:30 AM", attendance: "present" },
+  { id: "S002", name: "Bob Williams", email: "bob.w@example.com", roll: "2022-EE-005", regTime: "2024-03-10 11:15 AM", attendance: "absent" },
+  { id: "S003", name: "Charlie Brown", email: "charlie.b@example.com", roll: "2022-ME-010", regTime: "2024-03-10 12:00 PM", attendance: "present" },
+  { id: "S004", name: "Diana Prince", email: "diana.p@example.com", roll: "2022-CE-003", regTime: "2024-03-10 01:45 PM", attendance: "present" },
+  { id: "S005", name: "Eve Adams", email: "eve.a@example.com", roll: "2022-AR-007", regTime: "2024-03-10 02:30 PM", attendance: "absent" },
+  { id: "S006", name: "Frank White", email: "frank.w@example.com", roll: "2022-CS-012", regTime: "2024-03-11 09:00 AM", attendance: "present" },
 ];
 
 export default function RegisteredStudents() {
@@ -21,16 +21,22 @@ export default function RegisteredStudents() {
   // 🔍 Filter + Search
   const visibleStudents = useMemo(() => {
     const q = search.trim().toLowerCase();
+    
     return students.filter(s => {
-      if (!q) return true;
-      return (
+      // Apply search filter
+      const matchesSearch = !q || (
         s.name.toLowerCase().includes(q) ||
         s.roll.toLowerCase().includes(q) ||
         s.id.toLowerCase().includes(q) ||
         s.email.toLowerCase().includes(q)
       );
+
+      // Apply attendance filter
+      const matchesAttendance = (filter === "all") || (s.attendance && s.attendance.toLowerCase() === filter.toLowerCase());
+
+      return matchesSearch && matchesAttendance;
     });
-  }, [students, search]);
+  }, [students, search, filter]);
 
   // ⬇ Export CSV
   function downloadCSV() {

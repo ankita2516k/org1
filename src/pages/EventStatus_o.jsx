@@ -1,29 +1,27 @@
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import Sidebar from "../components/Sidebar_o";
 import Navbar from "../components/Navbar_o";
 import "./EventStatus_o.css";
 
-const SAMPLE_EVENTS = [
-  { id: 1, title: "Student Startup Pitch Day", date: "2025-01-20", status: "pending" },
-  { id: 2, title: "Annual Tech Symposium", date: "2025-02-10", status: "approved" },
-  { id: 3, title: "Inter-College Sports Meet", date: "2025-03-12", status: "completed" },
-  { id: 4, title: "Cultural Evening", date: "2025-04-05", status: "pending" },
-  { id: 5, title: "Research Seminar", date: "2025-04-25", status: "approved" },
-  { id: 6, title: "Alumni Networking", date: "2025-05-10", status: "completed" }
-];
-
 export default function EventStatus() {
   const [activeTab, setActiveTab] = useState("pending");
+  const [events, setEvents] = useState([]);
+
+  // Load events from localStorage on mount
+  useEffect(() => {
+    const storedEvents = JSON.parse(localStorage.getItem("events") || "[]");
+    setEvents(storedEvents);
+  }, []);
 
   const counts = {
-    pending: SAMPLE_EVENTS.filter(e => e.status === "pending").length,
-    approved: SAMPLE_EVENTS.filter(e => e.status === "approved").length,
-    completed: SAMPLE_EVENTS.filter(e => e.status === "completed").length,
+    pending: events.filter(e => e.status === "pending").length,
+    approved: events.filter(e => e.status === "approved").length,
+    completed: events.filter(e => e.status === "completed").length,
   };
 
   const filteredEvents = useMemo(() => {
-    return SAMPLE_EVENTS.filter(e => e.status === activeTab);
-  }, [activeTab]);
+    return events.filter(e => e.status === activeTab);
+  }, [events, activeTab]);
 
   return (
     <>
@@ -66,8 +64,13 @@ export default function EventStatus() {
           ) : (
             filteredEvents.map(ev => (
               <div key={ev.id} className="event-card card">
-                <h3>{ev.title}</h3>
-                <p className="event-date">{new Date(ev.date).toLocaleDateString()}</p>
+                <div className="event-header">
+                  <h3>{ev.name}</h3>
+                  {ev.category && <span className="event-category">{ev.category}</span>}
+                </div>
+                {ev.description && <p className="event-description">{ev.description}</p>}
+                <p className="event-date">{new Date(ev.date).toLocaleDateString()} at {ev.time}</p>
+                {ev.venue && <p className="event-venue">{ev.venue}</p>}
                 <span className={`badge ${ev.status}`}>{ev.status}</span>
               </div>
             ))

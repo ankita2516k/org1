@@ -12,8 +12,9 @@
   flex-direction: column;
   gap: 14px;
 
-  background: var(--app-surface);
-  border-right: 1px solid var(--app-border);
+  background: var(--app-surface, #fff);
+  border-right: 1px solid var(--app-border, rgba(2,6,23,0.06));
+  z-index: 1100; /* ensure sidebar sits above the overlay */
 
   padding: 20px 18px 20px 18px;
 }
@@ -23,7 +24,7 @@
 .sidebar-brand {
   font-size: 20px;
   font-weight: 700;
-  color: var(--app-text);
+  color: var(--app-text, #0f1724);
 }
 
 /* remove bullets */
@@ -33,20 +34,30 @@
   padding: 0;
 }
 
-/* safe link styling */
+/* modern link styling */
 .sidebar li a {
-  display: block;
-  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
   border-radius: 10px;
   font-size: 14px;
   color: var(--app-muted);
-  transition: background 0.15s ease, color 0.15s ease, transform 0.1s;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.1s, box-shadow .12s ease;
+}
+
+.sidebar li a .side-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--muted, #6b7280);
+  flex-shrink: 0;
 }
 
 .sidebar li a:hover {
-  background: rgba(15, 23, 42, 0.04);
+  background: linear-gradient(90deg, rgba(11,115,209,0.06), rgba(11,115,209,0.03));
   color: var(--app-text);
-  transform: translateX(1px);
+  transform: translateX(2px);
+  box-shadow: 0 6px 18px rgba(11,115,209,0.04);
 }
 
 /* active link */
@@ -54,4 +65,110 @@
   background: var(--app-accent-soft);
   color: var(--app-accent);
   font-weight: 600;
+}
+
+.sidebar .logo { margin: 0; font-size: 20px; color: var(--text); }
+
+/* compact the sidebar items for a modern feel */
+.sidebar-menu li { margin-bottom: 6px; }
+
+/* MOBILE: hide sidebar by default and allow toggling via `body.sidebar-open` */
+@media (max-width: 900px) {
+  .sidebar {
+    transform: translateX(-110%);
+    transition: transform 0.25s ease;
+    z-index: 1000;
+    height: 100vh;
+  }
+
+  /* when body has this class, slide in the sidebar */
+  body.sidebar-open .sidebar {
+    transform: translateX(0);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+  }
+}
+
+/* prevent scrolling and interaction with page when sidebar open */
+body.sidebar-open {
+  overflow: hidden;
+}
+body.sidebar-open .page-content {
+  pointer-events: none;
+}
+
+/* Sidebar close button (visible ONLY on mobile) */
+.sidebar-close {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .sidebar-close {
+    display: inline-flex;
+    position: absolute;
+    top: 14px;
+    right: 12px;
+    background: #0b73d1;
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    font-size: 24px;
+    line-height: 1;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 1115;
+    transition: background 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .sidebar-close:hover {
+    background: #095fb2;
+    box-shadow: 0 6px 18px rgba(11,115,209,0.12);
+  }
+
+  .sidebar-close:active {
+    background: #074a8f;
+    box-shadow: 0 3px 8px rgba(11,115,209,0.08);
+  }
+}
+
+/* Sidebar items entrance animation (slide + fade) */
+.sidebar .sidebar-menu > li {
+  transform: translateX(0);
+  opacity: 1;
+  transition: transform .28s cubic-bezier(.2,.9,.2,1), opacity .24s ease;
+  will-change: transform, opacity;
+}
+
+/* On mobile drawer: start hidden, animate in when drawer opens */
+@media (max-width: 900px) {
+  .sidebar .sidebar-menu > li {
+    transform: translateX(-10px);
+    opacity: 0;
+  }
+
+  /* When drawer opens, animate items into place with a small stagger */
+  body.sidebar-open .sidebar .sidebar-menu > li {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  body.sidebar-open .sidebar .sidebar-menu > li:nth-child(1) { transition-delay: 0ms; }
+  body.sidebar-open .sidebar .sidebar-menu > li:nth-child(2) { transition-delay: 40ms; }
+  body.sidebar-open .sidebar .sidebar-menu > li:nth-child(3) { transition-delay: 80ms; }
+  body.sidebar-open .sidebar .sidebar-menu > li:nth-child(4) { transition-delay: 120ms; }
+  body.sidebar-open .sidebar .sidebar-menu > li:nth-child(5) { transition-delay: 160ms; }
+  body.sidebar-open .sidebar .sidebar-menu > li:nth-child(6) { transition-delay: 200ms; }
+  body.sidebar-open .sidebar .sidebar-menu > li:nth-child(7) { transition-delay: 240ms; }
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .sidebar .sidebar-menu > li,
+  body.sidebar-open .sidebar .sidebar-menu > li {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
 }

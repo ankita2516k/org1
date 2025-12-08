@@ -77,7 +77,7 @@
 .section-title { margin-top: 18px; margin-bottom: 10px; font-size: 18px; }
 .quick-stats { display: grid; gap: 14px; grid-template-columns: repeat(4, 1fr); margin-bottom: 8px; }
 .stat-card { display:flex; gap:12px; align-items:center; padding:14px; border: 1px solid rgba(0,0,0,0.02); }
-.stat-icon { font-size: 28px; width:56px; height:56px; border-radius:10px; display:inline-flex; align-items:center; justify-content:center; background: linear-gradient(180deg, rgba(11,115,209,0.06), rgba(11,115,209,0.03)); box-shadow: 0 6px 18px rgba(11,115,209,0.04); }
+.stat-icon { font-size: 22px; width:64px; height:64px; border-radius:12px; display:inline-flex; align-items:center; justify-content:center; background: linear-gradient(135deg, var(--accent, #0b73d1), color-mix(in srgb, var(--accent, #0b73d1) 65%, white)); color: #fff; box-shadow: 0 12px 30px rgba(11,115,209,0.12); }
 .stat-card h2 { margin:0; font-size:20px; }
 .stat-card p { margin:0; color:var(--muted); font-size:13px; }
 

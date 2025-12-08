@@ -6,6 +6,7 @@ import "./HighlightsUpload_o.css";
 export default function HighlightsUpload() {
   const [highlights, setHighlights] = useState([]);
   const [dragActive, setDragActive] = useState(false);
+  const [modalItem, setModalItem] = useState(null);
 
   // Open file input
   const handleBrowseClick = () => {
@@ -125,7 +126,7 @@ export default function HighlightsUpload() {
               <h4>{item.title}</h4>
 
               <div className="btn-row">
-                <button className="view-btn" onClick={() => window.open(item.preview)}>
+                <button className="view-btn" onClick={() => setModalItem(item)}>
                   View
                 </button>
                 <button
@@ -179,6 +180,25 @@ export default function HighlightsUpload() {
 
         </div>
       </div>
+
+      {/* Modal for viewing highlights */}
+      {modalItem && (
+        <div className="modal-overlay" onClick={() => setModalItem(null)}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <button className="modal-close" onClick={() => setModalItem(null)}>✕</button>
+            
+            {modalItem.type === "image" ? (
+              <img src={modalItem.preview} className="modal-media" alt={modalItem.title} />
+            ) : (
+              <video className="modal-media" controls autoPlay>
+                <source src={modalItem.preview} />
+              </video>
+            )}
+            
+            <h3>{modalItem.title}</h3>
+          </div>
+        </div>
+      )}
     </>
   );
 }

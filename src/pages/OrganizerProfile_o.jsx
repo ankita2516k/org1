@@ -37,15 +37,11 @@ export default function OrganizerProfile() {
     localStorage.removeItem("organizerProfileImage");
   };
 
-  // Logout
-  const handleLogout = () => navigate("/login");
-      // when a card is clicked, go to details page with ?filter=
+  // when a card is clicked, go to details page with ?filter=
   const handleViewStats = (type) => {
     // type: "total" | "upcoming" | "completed"
     navigate(`/organizer-events?filter=${type}`);
   };
-
-
 
   return (
     <>
@@ -131,13 +127,6 @@ export default function OrganizerProfile() {
 
 
 
-        </div>
-
-        {/* Logout */}
-        <div className="logout-card card">
-          <button className="logout-btn" onClick={handleLogout}>
-            Logout
-          </button>
         </div>
 
       </div>

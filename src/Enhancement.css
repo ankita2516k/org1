@@ -6,6 +6,14 @@
   --muted: #6b7280;
   --radius: 12px;
   --glass: rgba(255,255,255,0.7);
+  /* app-level tokens used across legacy CSS */
+  --app-surface: var(--card);
+  --app-border: rgba(2,6,23,0.06);
+  --app-text: #0f1724;
+  --app-muted: var(--muted);
+  --app-accent: var(--primary);
+  --app-accent-soft: rgba(11,115,209,0.06);
+  --app-accent-strong: rgba(11,115,209,0.18);
 }
 
 *{box-sizing:border-box}

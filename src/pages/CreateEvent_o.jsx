@@ -160,8 +160,7 @@ export default function CreateEvent() {
       // success feedback and navigate
       setTimeout(() => {
         setSubmitting(false);
-        alert("Event submitted for approval — saved locally.");
-        navigate("/event-status");
+        navigate("/event-status_o");
       }, 600);
     } catch (err) {
       setSubmitting(false);
