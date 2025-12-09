@@ -12,7 +12,6 @@ import AttendanceManagement from "./pages/AttendanceManagement_o";
 import OrganizerProfile from "./pages/OrganizerProfile_o";
 import OrganizerEventsDetails from "./pages/OrganizerEventsDetails_o";
 
-
 import "./App.css";
 
 function App() {
@@ -33,9 +32,6 @@ function App() {
         <Route path="/notifications_o" element={<Notifications />} />
         <Route path="/organizer-profile_o" element={<OrganizerProfile />} />
         <Route path="/organizer-events" element={<OrganizerEventsDetails />} />
-
-
-
       </Routes>
     </Router>
   );

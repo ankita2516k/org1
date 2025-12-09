@@ -83,7 +83,7 @@ export default function DashboardHome() {
         style={{ ["--accent-color"]: selectedColor }}
       >
         <div className="card welcome-banner">
-          <h1>Welcome, Event Organizer!</h1>
+          <h1>Welcome, Eleanor Vance</h1>
          
 
           <div className="category-controls">

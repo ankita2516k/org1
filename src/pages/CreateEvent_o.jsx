@@ -18,6 +18,7 @@ export default function CreateEvent() {
     date: todayISODate(),
     time: "",
     venue: "",
+    category: "",
     rules: "",
   });
 
@@ -50,6 +51,7 @@ export default function CreateEvent() {
     else if (form.date < todayISODate()) err.date = "Date cannot be in the past.";
     if (!form.time) err.time = "Time is required.";
     if (!form.venue.trim()) err.venue = "Venue is required.";
+    if (!form.category) err.category = "Category is required.";
     // poster optional but if present, validate type & size
     if (posterFile) {
       if (!posterFile.type.startsWith("image/")) err.poster = "Poster must be an image file.";
@@ -133,6 +135,7 @@ export default function CreateEvent() {
       date: form.date,
       time: form.time,
       venue: form.venue.trim(),
+      category: form.category,
       rules: form.rules.trim(),
       posterName: posterFile ? posterFile.name : null,
       createdAt: new Date().toISOString(),
@@ -214,6 +217,20 @@ export default function CreateEvent() {
               <label htmlFor="venue">Event Venue <span aria-hidden>*</span></label>
               <input id="venue" name="venue" type="text" placeholder="University Main Auditorium" value={form.venue} onChange={onChange} aria-invalid={!!errors.venue} />
               {errors.venue && <div className="field-error">{errors.venue}</div>}
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="category">Event Category <span aria-hidden>*</span></label>
+              <select id="category" name="category" value={form.category} onChange={onChange} aria-invalid={!!errors.category}>
+                <option value="">Select a category</option>
+                <option value="technical">Technical</option>
+                <option value="cultural">Cultural</option>
+                <option value="sports">Sports</option>
+                <option value="academic">Academic</option>
+                <option value="social">Social</option>
+                <option value="others">Others</option>
+              </select>
+              {errors.category && <div className="field-error">{errors.category}</div>}
             </div>
 
             {/* Poster Upload */}
