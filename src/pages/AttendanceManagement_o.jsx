@@ -1,10 +1,13 @@
 import { useState } from "react";
 import Sidebar from "../components/Sidebar_o";
 import Navbar from "../components/Navbar_o";
-import QRScanner from "../components/QRScanner_o";
 import "./AttendanceManagement_o.css";
 
+// Import the scanner UI (file you created)
+import ScannerUI from "../components/ScannerUI";
+
 export default function AttendanceManagement() {
+  console.log("✓ AttendanceManagement component loaded");
 
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("All");
@@ -24,7 +27,43 @@ export default function AttendanceManagement() {
     );
   };
 
-  // QR Scan Success Handler
+  // Adapter: called when ScannerUI marks attendance (attendance object shape from ScannerUI)
+  const onScannerMarked = (attendance) => {
+    // ScannerUI returns an object like:
+    // { studentId, status, payload: { studentId, rollNo, name, token }, updatedCounts, ts }
+    // We'll try to extract roll number or studentId robustly:
+    const payload = attendance?.payload || {};
+    const scannedRoll = payload.rollNo || payload.roll || attendance.studentId || payload.studentId || payload.token;
+
+    if (!scannedRoll) {
+      alert("❌ Scanned QR did not contain a recognizable roll/student id.");
+      setScannerOpen(false);
+      return;
+    }
+
+    // Find whether scannedRoll matches any student's roll (or id)
+    const match = students.some(s => s.roll === scannedRoll || s.id === scannedRoll || s.studentId === scannedRoll);
+
+    if (!match) {
+      alert("❌ Student not found: " + scannedRoll);
+      setScannerOpen(false);
+      return;
+    }
+
+    // Mark found student Present (idempotent)
+    setStudents(prev =>
+      prev.map(s =>
+        (s.roll === scannedRoll || s.id === scannedRoll || s.studentId === scannedRoll)
+          ? { ...s, status: "Present" }
+          : s
+      )
+    );
+
+    alert("✅ Attendance Marked Present For: " + scannedRoll);
+    setScannerOpen(false);
+  };
+
+  // (Optional) Keep this if you still need a manual scan-based handler
   const handleQRSuccess = (scannedRoll) => {
     const isFound = students.some(s => s.roll === scannedRoll);
 
@@ -86,7 +125,10 @@ export default function AttendanceManagement() {
             <p>Marked Absent</p>
           </div>
 
-          <button className="scan-btn" onClick={() => setScannerOpen(true)}>
+          <button className="scan-btn" onClick={() => {
+            console.log("✓ Scan button clicked");
+            setScannerOpen(true);
+          }}>
             Start QR Attendance Scan
           </button>
         </div>
@@ -155,11 +197,13 @@ export default function AttendanceManagement() {
         </div>
       </div>
 
-      {/* QR Scanner Modal */}
+      {/* Scanner modal: shown when scannerOpen is true */}
       {scannerOpen && (
-        <QRScanner
-          onScanSuccess={handleQRSuccess}
+        <ScannerUI
+          eventId="EVENT_LOCAL_TEST"         // change as needed
           onClose={() => setScannerOpen(false)}
+          onMarked={onScannerMarked}
+          // backendUrl="/api/attendance/scan" // set this when you add backend
         />
       )}
     </>
